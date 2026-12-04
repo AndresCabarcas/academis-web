@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Hero from '../components/Hero';
 import DashboardPreview from '../components/DashboardPreview';
 import Features from '../components/Features';
@@ -9,16 +9,18 @@ import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
 
 export default function Home() {
-    return (
-        <>
-            <Hero />
-            <DashboardPreview />
-            <Features />
-            <Benefits />
-            <Testimonials />
-            <Pricing />
-            <FAQ />
-            <Contact />
-        </>
-    );
+  const [selectedPlan, setSelectedPlan] = useState('Pro');
+
+  return (
+    <>
+      <Hero />
+      <DashboardPreview />
+      <Features />
+      <Benefits />
+      <Testimonials />
+      <Pricing onSelectPlan={setSelectedPlan} />
+      <FAQ />
+      <Contact selectedPlan={selectedPlan} />
+    </>
+  );
 }

@@ -1,76 +1,63 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import Logo from './Logo';
 
 export default function Footer() {
-    return (
-        <footer className="bg-slate-50 pt-20 pb-10 border-t border-slate-200">
-            <div className="container-custom">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-                    <div>
-                        <div className="mb-6 -ml-4">
-                            <Logo className="w-40" showText={true} />
-                        </div>
-                        <p className="text-slate-500 mb-6">
-                            La plataforma de gestión escolar diseñada para el futuro de la educación.
-                        </p>
-                        <div className="flex gap-4 text-slate-400">
-                            <a href="#" className="hover:text-violet-600 transition-colors"><Facebook size={20} /></a>
-                            <a href="#" className="hover:text-violet-600 transition-colors"><Twitter size={20} /></a>
-                            <a href="#" className="hover:text-violet-600 transition-colors"><Instagram size={20} /></a>
-                            <a href="#" className="hover:text-violet-600 transition-colors"><Linkedin size={20} /></a>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 className="font-bold text-slate-900 mb-6">Producto</h4>
-                        <ul className="space-y-3 text-slate-600">
-                            <li><a href="#" className="hover:text-violet-600">Funcionalidades</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Precios</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Casos de Éxito</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Novedades</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h4 className="font-bold text-slate-900 mb-6">Soporte</h4>
-                        <ul className="space-y-3 text-slate-600">
-                            <li><Link to="/manual" className="hover:text-violet-600">Manual de Usuario</Link></li>
-                            <li><a href="#" className="hover:text-violet-600">Centro de Ayuda</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Documentación API</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Estado del Sistema</a></li>
-                            <li><a href="#" className="hover:text-violet-600">Contacto</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h4 className="font-bold text-slate-900 mb-6">Contacto</h4>
-                        <ul className="space-y-4 text-slate-600">
-                            <li className="flex items-start gap-3">
-                                <Mail className="mt-1 text-violet-600 flex-shrink-0" size={18} />
-                                <span>contacto@academis.com</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <Phone className="mt-1 text-violet-600 flex-shrink-0" size={18} />
-                                <span>+57 300 123 4567</span>
-                            </li>
-                            <li className="flex items-start gap-3">
-                                <MapPin className="mt-1 text-violet-600 flex-shrink-0" size={18} />
-                                <span>Bogotá, Colombia</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
-                    <p>© {new Date().getFullYear()} Academis. Todos los derechos reservados.</p>
-                    <div className="flex gap-6">
-                        <Link to="/privacidad" className="hover:text-violet-600">Privacidad</Link>
-                        <Link to="/terminos" className="hover:text-violet-600">Términos</Link>
-                    </div>
-                </div>
+  return (
+    <footer className="border-t border-[#DFE3F0] bg-white text-[#524F70]">
+      <div className="container-custom py-14">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Logo className="w-11" showText={true} />
+            <p className="mt-4 max-w-md text-sm leading-6 text-[#524F70]">
+              Ecosistema web y móvil diseñado para instituciones educativas colombianas: administración escolar, cumplimiento MEN, app para familias y recaudo digital.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-xs font-semibold text-[#065F46]">
+              <ShieldCheck size={16} aria-hidden="true" />
+              <span>Alineado a Decreto 1290 · Ley 1620 · Decreto 1421 · Ley 1581 · Ley 527</span>
             </div>
-        </footer>
-    );
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="font-heading text-sm font-bold text-[#16142A]">Plataforma</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><a href="/#capturas" className="hover:text-[#2D1B69]">Capturas Reales</a></li>
+              <li><a href="/#funcionalidades" className="hover:text-[#2D1B69]">Módulos Completos</a></li>
+              <li><a href="/#app-pagos" className="hover:text-[#2D1B69]">App Móvil y PSE</a></li>
+              <li><a href="/#precios" className="hover:text-[#2D1B69]">Planes y Precios</a></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h3 className="font-heading text-sm font-bold text-[#16142A]">Recursos</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><Link to="/manual" className="hover:text-[#2D1B69]">Manual de Usuario</Link></li>
+              <li><a href="/#faq" className="hover:text-[#2D1B69]">Preguntas Frecuentes</a></li>
+              <li><a href="/#contacto" className="hover:text-[#2D1B69]">Agendar Demostración</a></li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="font-heading text-sm font-bold text-[#16142A]">Marco Legal</h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><Link to="/privacidad" className="hover:text-[#2D1B69]">Política de Privacidad (Ley 1581)</Link></li>
+              <li><Link to="/terminos" className="hover:text-[#2D1B69]">Términos y Condiciones</Link></li>
+              <li>
+                <a href="/#contacto" className="inline-flex items-center gap-1 font-semibold text-[#C2410C] hover:underline">
+                  Solicitar cotización
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#EEF0F8] pt-6 text-xs text-[#524F70] sm:flex-row sm:items-center">
+          <p>&copy; {new Date().getFullYear()} Academis. Plataforma de Gestión Escolar en Colombia.</p>
+          <p className="font-mono text-[11px] text-[#767396]">Web + App Android + Pasarela PSE</p>
+        </div>
+      </div>
+    </footer>
+  );
 }

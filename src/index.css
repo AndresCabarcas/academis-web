@@ -2,21 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer components {
-    .container-custom {
-        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-    }
-    .btn-primary {
-        @apply inline-flex items-center justify-center rounded-full bg-violet-600 px-8 py-3 font-bold text-white transition-all duration-300 hover:bg-violet-700 hover:shadow-lg hover:shadow-violet-600/30 active:scale-95 text-lg;
-    }
-    .btn-outline {
-        @apply inline-flex items-center justify-center rounded-full border-2 border-slate-200 bg-transparent px-8 py-3 font-bold text-slate-700 transition-all duration-300 hover:border-violet-600 hover:text-violet-600 hover:bg-violet-50 active:scale-95 text-lg;
-    }
-    .text-gradient {
-        @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-cyan-500;
-    }
+:root {
+  interpolate-size: allow-keywords;
+  color-scheme: light;
+  --bg-canvas: #F6F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EEF0F8;
+  --border-hairline: #DFE3F0;
+  --ink-primary: #16142A;
+  --ink-secondary: #524F70;
+  --royal: #2D1B69;
+  --royal-deep: #1D1147;
+  --orange-action: #C2410C;
+  --orange-action-hover: #9A3412;
+  --sky-data: #0284C7;
+  scrollbar-color: #B4BBD4 transparent;
 }
 
-html {
+@layer base {
+  html {
     scroll-behavior: smooth;
+    font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, th {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #E0F2FE;
+    color: #1D1147;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--royal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .folio-card {
+    @apply rounded-2xl border border-[#DFE3F0] bg-white;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C2410C] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9A3412] active:scale-[0.99];
+  }
+
+  .btn-royal {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#2D1B69] px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#1D1147] active:scale-[0.99];
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#C6CDE2] bg-white px-6 py-3 text-sm font-semibold text-[#16142A] transition-colors duration-150 hover:border-[#2D1B69] hover:bg-[#EEF0F8]/70 active:scale-[0.99];
+  }
+}
+
+/* Native HTML <details> Accordion (modern-web-guidance) */
+.faq-accordion details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-accordion details summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details::details-content {
+    transition: block-size 0.28s ease-out, content-visibility 0.28s ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

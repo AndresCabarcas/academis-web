@@ -1,119 +1,213 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Play, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, Play, ShieldCheck, Smartphone, X } from 'lucide-react';
+
+const HERO_SCREENS = [
+  {
+    id: 'login',
+    label: 'Acceso y App Android',
+    url: 'academis.edu.co/login',
+    image: '/img/academis-login.png',
+    caption: 'Acceso institucional unificado con descarga directa de App Android y entrada al Portal de Familias.',
+  },
+  {
+    id: 'portal',
+    label: 'Portal Familias',
+    url: 'academis.edu.co/portal-familias',
+    image: '/img/academis-portal-familias.png',
+    caption: 'Consulta segura con doble validación (documento + fecha de nacimiento) bajo Ley 1581.',
+  },
+  {
+    id: 'qr',
+    label: 'Verificación QR',
+    url: 'academis.edu.co/verificar/ACAD-2026',
+    image: '/img/academis-qr-verify.png',
+    caption: 'Validación instantánea de boletines y certificados electrónicos contra registro oficial.',
+  },
+  {
+    id: 'legal',
+    label: 'Centro Habeas Data',
+    url: 'academis.edu.co/privacidad',
+    image: '/img/academis-legal.png',
+    caption: 'Política de tratamiento de datos de menores, términos y radicación de solicitudes ARCO.',
+  },
+];
 
 export default function Hero() {
-    const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [activeScreenId, setActiveScreenId] = useState('login');
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
 
-    return (
-        <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-            {/* Background Elements */}
-            <div className="absolute top-0 inset-x-0 h-[600px] bg-gradient-to-b from-violet-50 via-white to-transparent -z-10" />
-            <div className="absolute top-20 right-0 -mr-20 w-96 h-96 bg-violet-200/40 rounded-full blur-3xl animate-blob" />
-            <div className="absolute top-40 left-0 -ml-20 w-72 h-72 bg-cyan-200/40 rounded-full blur-3xl animate-blob" style={{ animationDelay: '2s' }} />
+  const activeScreen = HERO_SCREENS.find((item) => item.id === activeScreenId) || HERO_SCREENS[0];
 
-            <div className="container-custom relative z-10 text-center max-w-4xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-sm rounded-full px-4 py-1.5 mb-8"
-                >
-                    <span className="flex h-2 w-2 relative">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
-                    </span>
-                    <span className="text-sm font-medium text-slate-600">La plataforma #1 para colegios modernos</span>
-                </motion.div>
+  return (
+    <section className="border-b border-[#DFE3F0] bg-[#F6F7FB] pb-16 pt-10 sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
+      <div className="container-custom">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Thesis Column */}
+          <div className="lg:col-span-6">
+            <h1 className="font-heading text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-[#16142A] sm:text-5xl lg:text-[3.35rem]">
+              Gestión escolar completa, app móvil y pagos en línea en un solo sistema.
+            </h1>
 
-                <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-5xl lg:text-7xl font-heading font-extrabold text-slate-900 leading-[1.1] mb-6 tracking-tight"
-                >
-                    Gestión escolar <br />
-                    <span className="text-gradient">inteligente y simple.</span>
-                </motion.h1>
+            <p className="mt-5 max-w-[58ch] text-base leading-7 text-[#524F70] sm:text-lg">
+              Centraliza matrícula SIMAT, notas SIEE (Decreto 1290), boletines con QR verificable, observador Ley 1620, PIAR y certificados desde el celular con recaudo PSE y tarjeta.
+            </p>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="text-lg lg:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed"
-                >
-                    Simplifica la administración académica, empodera a tus docentes y conecta con las familias. Todo en una sola plataforma moderna y segura.
-                </motion.p>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="flex flex-col sm:flex-row items-center justify-center gap-4"
-                >
-                    <button className="btn-primary w-full sm:w-auto shadow-xl shadow-violet-500/20">
-                        Empezar Prueba Gratis
-                        <ArrowRight className="ml-2 w-5 h-5" />
-                    </button>
-                    <button
-                        onClick={() => setIsVideoOpen(true)}
-                        className="btn-outline w-full sm:w-auto"
-                    >
-                        <Play className="mr-2 w-5 h-5 fill-current" />
-                        Ver Video Demo
-                    </button>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                    className="mt-12 flex items-center justify-center gap-6 text-sm text-slate-500 font-medium"
-                >
-                    <span className="flex items-center gap-2"><CheckCircle2 className="text-violet-600 w-5 h-5" /> Sin tarjeta de crédito</span>
-                    <span className="flex items-center gap-2"><CheckCircle2 className="text-violet-600 w-5 h-5" /> Soporte 24/7</span>
-                    <span className="flex items-center gap-2"><CheckCircle2 className="text-violet-600 w-5 h-5" /> Cancelación libre</span>
-                </motion.div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a href="#precios" className="btn-primary">
+                Ver Planes y Precios
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a href="#contacto" className="btn-royal">
+                Solicitar Demostración
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                className="btn-outline"
+              >
+                <Play size={15} className="fill-current" aria-hidden="true" />
+                Video Demo
+              </button>
             </div>
 
-            {/* Video Modal */}
-            <AnimatePresence>
-                {isVideoOpen && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4"
-                        onClick={() => setIsVideoOpen(false)}
+            <dl className="mt-10 grid grid-cols-1 gap-4 border-t border-[#DFE3F0] pt-6 sm:grid-cols-3">
+              <div>
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#16142A]">
+                  <CheckCircle2 size={15} className="text-[#0284C7]" aria-hidden="true" />
+                  Normativa MEN
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-[#524F70]">
+                  SIMAT plano, Decreto 1290, Ley 1620 y PIAR Decreto 1421.
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#16142A]">
+                  <ShieldCheck size={15} className="text-[#047857]" aria-hidden="true" />
+                  Legal y QR (Ley 527)
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-[#524F70]">
+                  Habeas Data ARCO, auditoría y validación QR en tiempo real.
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-1.5 text-xs font-semibold text-[#16142A]">
+                  <Smartphone size={15} className="text-[#C2410C]" aria-hidden="true" />
+                  App + Pagos PSE
+                </dt>
+                <dd className="mt-1 text-xs leading-5 text-[#524F70]">
+                  App Android para familias y recaudo en el Plan Pro.
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Right Live Screenshot Stage */}
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl border border-[#DFE3F0] bg-white p-3 sm:p-4">
+              <div
+                className="mb-3 flex flex-wrap gap-1.5 rounded-xl border border-[#DFE3F0] bg-[#EEF0F8] p-1"
+                role="tablist"
+                aria-label="Vistas reales de Academis"
+              >
+                {HERO_SCREENS.map((screen) => {
+                  const isActive = screen.id === activeScreen.id;
+                  return (
+                    <button
+                      key={screen.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveScreenId(screen.id)}
+                      className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors ${
+                        isActive
+                          ? 'bg-[#2D1B69] text-white'
+                          : 'text-[#524F70] hover:bg-white/75 hover:text-[#16142A]'
+                      }`}
                     >
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-black rounded-2xl overflow-hidden w-full max-w-5xl aspect-video relative shadow-2xl"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <button
-                                onClick={() => setIsVideoOpen(false)}
-                                className="absolute top-4 right-4 z-10 p-2 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors"
-                            >
-                                <X size={24} />
-                            </button>
-                            <iframe
-                                width="100%"
-                                height="100%"
-                                src="https://www.youtube.com/embed/tGv5k410k-Y?si=plIZRziBqmF1NAa9&autoplay=1"
-                                title="Video Tutorial Academis"
-                                frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerPolicy="strict-origin-when-cross-origin"
-                                allowFullScreen
-                                className="absolute inset-0"
-                            ></iframe>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </section>
-    );
+                      {screen.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="overflow-hidden rounded-xl border border-[#DFE3F0] bg-[#F6F7FB]">
+                <div className="flex items-center justify-between border-b border-[#DFE3F0] bg-white px-3.5 py-2">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#DFE3F0]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#DFE3F0]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#DFE3F0]" />
+                  </div>
+                  <span className="font-mono text-[11px] text-[#524F70]">{activeScreen.url}</span>
+                  <span className="rounded bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold text-[#047857]">
+                    En vivo
+                  </span>
+                </div>
+
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F6F7FB]">
+                  <img
+                    src={activeScreen.image}
+                    alt={`Captura real de ${activeScreen.label} en Academis`}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-col justify-between gap-2 px-1 sm:flex-row sm:items-center">
+                <p className="text-xs leading-5 text-[#524F70]">{activeScreen.caption}</p>
+                <Link
+                  to="/manual"
+                  className="shrink-0 text-xs font-semibold text-[#0284C7] hover:underline"
+                >
+                  Ver manual &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Video Modal */}
+      {isVideoOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="demo-video-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#16142A]/80 p-4 backdrop-blur-sm"
+          onClick={() => setIsVideoOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#1D1147] px-5 py-3 text-white">
+              <h2 id="demo-video-title" className="font-heading text-sm font-bold">
+                Recorrido en video por Academis
+              </h2>
+              <button
+                type="button"
+                aria-label="Cerrar video"
+                onClick={() => setIsVideoOpen(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="aspect-video w-full">
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/tGv5k410k-Y?si=plIZRziBqmF1NAa9&autoplay=1"
+                title="Video Demostración Academis"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

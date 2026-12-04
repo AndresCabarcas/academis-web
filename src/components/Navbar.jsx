@@ -1,71 +1,130 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 
+const NAV_LINKS = [
+  { href: '/#capturas', label: 'Capturas' },
+  { href: '/#funcionalidades', label: 'Módulos' },
+  { href: '/#app-pagos', label: 'App y Pagos PSE' },
+  { href: '/#precios', label: 'Planes' },
+  { to: '/manual', label: 'Manual' },
+];
+
 export default function Navbar() {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+        isScrolled
+          ? 'border-[#DFE3F0] bg-white/95 backdrop-blur-md'
+          : 'border-[#DFE3F0]/70 bg-[#F6F7FB]/95 backdrop-blur-sm'
+      }`}
+    >
+      <div className="container-custom flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+        <Link to="/" aria-label="Inicio de Academis" className="shrink-0">
+          <Logo className="w-10" showText={true} />
+        </Link>
+
+        <nav aria-label="Navegación principal" className="hidden items-center gap-7 lg:flex">
+          {NAV_LINKS.map((item) =>
+            item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="text-sm font-medium text-[#524F70] transition-colors hover:text-[#2D1B69]"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm font-medium text-[#524F70] transition-colors hover:text-[#2D1B69]"
+              >
+                {item.label}
+              </a>
+            )
+          )}
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <a href="/#precios" className="btn-outline px-4 py-2 text-xs">
+            Ver Planes
+          </a>
+          <a href="/#contacto" className="btn-primary px-5 py-2.5 text-xs">
+            Solicitar Demo
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          aria-expanded={isMobileMenuOpen}
+          aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFE3F0] bg-white text-[#16142A] lg:hidden"
         >
-            <div className="container-custom flex items-center justify-between">
-                <Link to="/" className="flex items-center gap-0">
-                    <Logo className="w-16" showText={false} />
-                    <span className="font-heading font-bold text-2xl text-slate-900 tracking-tight -ml-2">Academis</span>
-                </Link>
+          {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
 
-                {/* Desktop Menu */}
-                <nav className="hidden md:flex items-center gap-8">
-                    <a href="#features" className="text-slate-600 hover:text-violet-600 font-medium transition-colors">Funcionalidades</a>
-                    <a href="#benefits" className="text-slate-600 hover:text-violet-600 font-medium transition-colors">Beneficios</a>
-                    <a href="#testimonials" className="text-slate-600 hover:text-violet-600 font-medium transition-colors">Testimonios</a>
-                    <Link to="/manual" className="text-slate-600 hover:text-violet-600 font-medium transition-colors">Manual</Link>
-                    <a href="#contact" className="text-slate-600 hover:text-violet-600 font-medium transition-colors">Contacto</a>
-                    <button className="bg-slate-900 text-white px-5 py-2.5 rounded-full font-medium hover:bg-slate-800 transition-colors flex items-center gap-2">
-                        Solicitar Demo
-                        <ArrowRight size={16} />
-                    </button>
-                </nav>
-
-                {/* Mobile Toggle */}
-                <button
-                    className="md:hidden text-slate-800"
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      {isMobileMenuOpen && (
+        <div className="border-t border-[#DFE3F0] bg-white px-4 py-4 lg:hidden">
+          <nav aria-label="Menú móvil" className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) =>
+              item.to ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#16142A] hover:bg-[#F6F7FB]"
                 >
-                    {isMobileMenuOpen ? <X /> : <Menu />}
-                </button>
-
-                {/* Mobile Menu */}
-                <AnimatePresence>
-                    {isMobileMenuOpen && (
-                        <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -20 }}
-                            className="absolute top-full left-0 right-0 bg-white shadow-xl p-4 md:hidden border-t border-slate-100"
-                        >
-                            <div className="flex flex-col gap-4">
-                                <a href="#features" className="text-slate-600 font-medium p-2" onClick={() => setIsMobileMenuOpen(false)}>Funcionalidades</a>
-                                <a href="#benefits" className="text-slate-600 font-medium p-2" onClick={() => setIsMobileMenuOpen(false)}>Beneficios</a>
-                                <Link to="/manual" className="text-slate-600 font-medium p-2" onClick={() => setIsMobileMenuOpen(false)}>Manual de Usuario</Link>
-                                <button className="bg-violet-600 text-white w-full py-3 rounded-lg font-bold">Solicitar Demo</button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex min-h-[44px] items-center rounded-xl px-3 text-sm font-semibold text-[#16142A] hover:bg-[#F6F7FB]"
+                >
+                  {item.label}
+                </a>
+              )
+            )}
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#EEF0F8] pt-3">
+              <a
+                href="/#precios"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="btn-outline w-full text-xs"
+              >
+                Planes
+              </a>
+              <a
+                href="/#contacto"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="btn-primary w-full text-xs"
+              >
+                Solicitar Demo
+              </a>
             </div>
-        </header>
-    );
+          </nav>
+        </div>
+      )}
+    </header>
+  );
 }

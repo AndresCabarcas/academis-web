@@ -1,103 +1,248 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Send } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle2, Send } from 'lucide-react';
 
-export default function Contact() {
-    return (
-        <section id="contact" className="py-20 bg-white relative overflow-hidden">
-            {/* Decorative Blobs */}
-            <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-cyan-100/50 rounded-full blur-3xl -ml-40 pointer-events-none"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-violet-100/50 rounded-full blur-3xl -mr-40 pointer-events-none"></div>
+export default function Contact({ selectedPlan = 'Pro' }) {
+  const [formState, setFormState] = useState({
+    nombre: '',
+    cargo: 'Rectoría / Dirección',
+    colegio: '',
+    estudiantes: '250 - 600 estudiantes',
+    plan: selectedPlan || 'Pro',
+    correo: '',
+    telefono: '',
+    mensaje: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-            <div className="container-custom relative z-10">
-                <div className="flex flex-col lg:flex-row gap-16 items-center">
+  useEffect(() => {
+    if (selectedPlan) {
+      setFormState((prev) => ({ ...prev, plan: selectedPlan }));
+      setSubmitted(false);
+    }
+  }, [selectedPlan]);
 
-                    {/* Text Content */}
-                    <div className="flex-1">
-                        <span className="text-violet-600 font-bold tracking-wider uppercase text-sm mb-2 block">Contacto</span>
-                        <h2 className="text-4xl font-heading font-bold text-slate-900 mb-6">Hablemos sobre tu colegio</h2>
-                        <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                            Estamos listos para escuchar tus necesidades y mostrarte cómo Academis puede transformar tu gestión educativa. Agenda una demo o escríbenos.
-                        </p>
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormState((prev) => ({ ...prev, [name]: value }));
+  };
 
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-violet-50 rounded-full flex items-center justify-center text-violet-600 font-bold text-xl">
-                                    1
-                                </div>
-                                <div>
-                                    <h4 className="font-bold text-slate-900">Agenda una Demostración</h4>
-                                    <p className="text-slate-500 text-sm">Tour guiado de 30 minutos por la plataforma.</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-cyan-50 rounded-full flex items-center justify-center text-cyan-600 font-bold text-xl">
-                                    2
-                                </div>
-                                <div>
-                                    <h4 className="font-bold text-slate-900">Configuración Personalizada</h4>
-                                    <p className="text-slate-500 text-sm">Analizamos tu modelo evaluativo.</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center text-orange-600 font-bold text-xl">
-                                    3
-                                </div>
-                                <div>
-                                    <h4 className="font-bold text-slate-900">Inicio Inmediato</h4>
-                                    <p className="text-slate-500 text-sm">Recibe tus credenciales el mismo día.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
 
-                    {/* Form */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="flex-1 w-full max-w-lg bg-white p-8 rounded-3xl shadow-2xl border border-slate-100"
-                    >
-                        <form className="space-y-6">
-                            <div className="grid grid-cols-2 gap-6">
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-2">Nombre</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-violet-500 focus:outline-none transition-colors" placeholder="Tu nombre" />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-2">Apellido</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-violet-500 focus:outline-none transition-colors" placeholder="Tu apellido" />
-                                </div>
-                            </div>
+  return (
+    <section id="contacto" className="border-t border-[#DFE3F0] bg-white py-20 sm:py-24">
+      <div className="container-custom">
+        <div className="grid items-start gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
+              Agenda una demostración para tu institución
+            </h2>
+            <p className="mt-4 text-base leading-7 text-[#524F70]">
+              Revisamos contigo el tamaño de tu matrícula, tu SIEE y definimos si tu colegio inicia con el plan <strong>Básico</strong>, <strong>Medio</strong> o <strong>Pro</strong>.
+            </p>
 
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Correo Electrónico</label>
-                                <input type="email" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-violet-500 focus:outline-none transition-colors" placeholder="director@colegio.com" />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Nombre del Colegio</label>
-                                <input type="text" className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-violet-500 focus:outline-none transition-colors" placeholder="Institución Educativa..." />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Mensaje</label>
-                                <textarea rows={4} className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-violet-500 focus:outline-none transition-colors resize-none" placeholder="Cuéntanos qué necesitas..."></textarea>
-                            </div>
-
-                            <button type="button" className="w-full py-4 bg-violet-600 text-white font-bold rounded-xl hover:bg-violet-700 shadow-lg shadow-violet-600/30 transition-all active:scale-95 flex items-center justify-center gap-2">
-                                Enviar Mensaje
-                                <Send size={18} />
-                            </button>
-
-                            <p className="text-center text-xs text-slate-400">
-                                Al enviar aceptas nuestra política de tratamiento de datos.
-                            </p>
-                        </form>
-                    </motion.div>
-
+            <ol className="mt-8 space-y-5 border-t border-[#EEF0F8] pt-6">
+              <li className="flex items-start gap-3.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFEBF9] font-mono text-xs font-bold text-[#2D1B69]">
+                  01
+                </span>
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-[#16142A]">
+                    Recorrido guiado en vivo (30 min)
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-5 text-[#524F70]">
+                    Vemos planillas, SIMAT, boletines QR, PIAR y el funcionamiento de la App Android + pagos PSE.
+                  </p>
                 </div>
-            </div>
-        </section>
-    );
+              </li>
+              <li className="flex items-start gap-3.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E0F2FE] font-mono text-xs font-bold text-[#0284C7]">
+                  02
+                </span>
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-[#16142A]">
+                    Configuración de SIEE y matrícula
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-5 text-[#524F70]">
+                    Ajustamos tus periodos, escalas de valoración y migración inicial desde Excel.
+                  </p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3.5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] font-mono text-xs font-bold text-[#C2410C]">
+                  03
+                </span>
+                <div>
+                  <h3 className="font-heading text-sm font-bold text-[#16142A]">
+                    Puesta en marcha inmediata
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-5 text-[#524F70]">
+                    Entregamos accesos para rectoría, docentes, orientación y familias en el mismo día.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div className="rounded-2xl border border-[#DFE3F0] bg-[#F6F7FB] p-6 sm:p-8 lg:col-span-7">
+            {submitted ? (
+              <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-6 text-[#065F46]">
+                <p className="flex items-center gap-2 font-heading text-lg font-bold">
+                  <CheckCircle2 size={20} aria-hidden="true" />
+                  Solicitud de demo registrada
+                </p>
+                <p className="mt-2 text-sm leading-6">
+                  Gracias, <strong>{formState.nombre}</strong>. Preparamos la propuesta para{' '}
+                  <strong>{formState.colegio}</strong> en el <strong>Plan {formState.plan}</strong> ({formState.estudiantes}) y te contactaremos a{' '}
+                  <strong>{formState.correo}</strong>.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="btn-royal mt-5 text-xs"
+                >
+                  Enviar otra consulta
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-nombre" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      Nombre completo *
+                    </label>
+                    <input
+                      id="contact-nombre"
+                      name="nombre"
+                      type="text"
+                      required
+                      value={formState.nombre}
+                      onChange={handleChange}
+                      placeholder="Nombre del rector o coordinador"
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-cargo" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      Cargo institucional
+                    </label>
+                    <select
+                      id="contact-cargo"
+                      name="cargo"
+                      value={formState.cargo}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                    >
+                      <option value="Rectoría / Dirección">Rectoría / Dirección</option>
+                      <option value="Coordinación Académica">Coordinación Académica</option>
+                      <option value="Secretaría / Tesorería">Secretaría / Tesorería</option>
+                      <option value="Docente / TI">Docente / Soporte TI</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-colegio" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      Institución Educativa *
+                    </label>
+                    <input
+                      id="contact-colegio"
+                      name="colegio"
+                      type="text"
+                      required
+                      value={formState.colegio}
+                      onChange={handleChange}
+                      placeholder="Nombre del colegio o institución"
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-plan" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      Plan de interés *
+                    </label>
+                    <select
+                      id="contact-plan"
+                      name="plan"
+                      value={formState.plan}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm font-semibold text-[#2D1B69]"
+                    >
+                      <option value="Básico">Plan Básico ($89.000 / mes)</option>
+                      <option value="Medio">Plan Medio ($189.000 / mes)</option>
+                      <option value="Pro">Plan Pro — App + Pagos PSE ($299.000 / mes)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="contact-correo" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      Correo institucional *
+                    </label>
+                    <input
+                      id="contact-correo"
+                      name="correo"
+                      type="email"
+                      required
+                      value={formState.correo}
+                      onChange={handleChange}
+                      placeholder="rectoria@colegio.edu.co"
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="contact-telefono" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                      WhatsApp / Teléfono *
+                    </label>
+                    <input
+                      id="contact-telefono"
+                      name="telefono"
+                      type="tel"
+                      required
+                      value={formState.telefono}
+                      onChange={handleChange}
+                      placeholder="+57 300 000 0000"
+                      className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="contact-mensaje" className="mb-1.5 block text-xs font-semibold text-[#16142A]">
+                    Comentarios o requerimientos
+                  </label>
+                  <textarea
+                    id="contact-mensaje"
+                    name="mensaje"
+                    rows={3}
+                    value={formState.mensaje}
+                    onChange={handleChange}
+                    placeholder="Cuéntanos cantidad de sedes, si necesitas migración histórica o activación de pagos PSE..."
+                    className="w-full rounded-xl border border-[#C6CDE2] bg-white px-4 py-2.5 text-sm text-[#16142A]"
+                  />
+                </div>
+
+                <button type="submit" className="btn-primary w-full">
+                  Solicitar Demostración ({formState.plan})
+                  <Send size={15} aria-hidden="true" />
+                </button>
+
+                <p className="text-center text-xs text-[#524F70]">
+                  Al enviar aceptas nuestra{' '}
+                  <Link to="/privacidad" className="font-semibold text-[#0284C7] hover:underline">
+                    Política de Tratamiento de Datos (Ley 1581)
+                  </Link>
+                  .
+                </p>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

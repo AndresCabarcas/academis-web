@@ -1,39 +1,49 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 
 export default function Terms() {
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-    return (
-        <div className="pt-32 pb-20 container-custom max-w-4xl">
-            <h1 className="text-4xl font-heading font-bold text-slate-900 mb-8">Términos y Condiciones</h1>
+  return (
+    <section className="bg-[#F6F7FB] py-14 sm:py-20">
+      <div className="container-custom max-w-4xl space-y-6">
+        <Link to="/" className="btn-outline px-4 py-2 text-xs">
+          <ArrowLeft size={15} aria-hidden="true" /> Volver al inicio
+        </Link>
 
-            <div className="prose prose-slate prose-lg max-w-none text-slate-600">
-                <p className="lead">
-                    Bienvenido a Academis. Al usar nuestra plataforma, aceptas los siguientes términos de servicio.
-                </p>
+        <article className="folio-card space-y-5 p-6 text-sm leading-7 text-[#3E3B5B] sm:p-10">
+          <h1 className="font-heading text-3xl font-extrabold text-[#16142A]">
+            Términos y Condiciones del Servicio
+          </h1>
+          <p>
+            El acceso y contratación de la plataforma <strong>Academis</strong> en sus planes <strong>Básico</strong>, <strong>Medio</strong> o <strong>Pro</strong> se rige por las siguientes condiciones aplicables a instituciones educativas y usuarios autorizados.
+          </p>
 
-                <h3>1. Uso del Servicio</h3>
-                <p>
-                    Academis proporciona herramientas de gestión escolar. Usted es responsable de mantener la confidencialidad de su cuenta y contraseña.
-                </p>
+          <section className="space-y-2">
+            <h2 className="font-heading text-lg font-bold text-[#16142A]">1. Alcance de los planes</h2>
+            <p>
+              El <strong>Plan Básico</strong> habilita los módulos académicos esenciales (hasta 250 estudiantes, 1 sede). El <strong>Plan Medio</strong> incluye todas las herramientas web (SIMAT, PIAR, Ley 1620, Certificados QR, Portal Familias e IA) sin App Móvil. El <strong>Plan Pro</strong> incorpora adicionalmente la App Móvil Android y la pasarela de pagos en línea (PSE, tarjetas y billeteras).
+            </p>
+          </section>
 
-                <h3>2. Suscripciones y Pagos</h3>
-                <p>
-                    El servicio se ofrece bajo modelos de suscripción. Los pagos se realizan por adelantado y no son reembolsables salvo indicación expresa de la ley.
-                </p>
+          <section className="space-y-2">
+            <h2 className="font-heading text-lg font-bold text-[#16142A]">2. Pagos en línea y pasarela PSE (Plan Pro)</h2>
+            <p>
+              Las transacciones de mensualidades y certificados procesadas mediante pasarelas aliadas (PSE, tarjetas o billeteras digitales) se rigen por las validaciones de la entidad financiera correspondiente y generan comprobante electrónico de recaudo para el colegio.
+            </p>
+          </section>
 
-                <h3>3. Propiedad Intelectual</h3>
-                <p>
-                    Todo el contenido, marcas y código fuente de Academis son propiedad exclusiva de la empresa.
-                </p>
-
-                <h3>4. Limitación de Responsabilidad</h3>
-                <p>
-                    Academis no se hace responsable por daños indirectos derivados del uso o imposibilidad de uso del servicio.
-                </p>
-            </div>
-        </div>
-    );
+          <section className="space-y-2">
+            <h2 className="font-heading text-lg font-bold text-[#16142A]">3. Validez documental y uso responsable</h2>
+            <p>
+              Los boletines y certificados con código QR cuentan con registro de validación bajo la <strong>Ley 527 de 1999</strong>. Cada institución es responsable de la veracidad de las calificaciones cargadas y la custodia de sus credenciales administrativas.
+            </p>
+          </section>
+        </article>
+      </div>
+    </section>
+  );
 }

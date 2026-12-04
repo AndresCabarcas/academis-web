@@ -1,86 +1,72 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Minus } from 'lucide-react';
+import React from 'react';
+import { ChevronRight } from 'lucide-react';
 
-const faqs = [
-    {
-        question: "¿Necesito instalar algún software?",
-        answer: "No. Academis está 100% en la nube. Tú y tu equipo pueden acceder desde cualquier navegador web (Chrome, Firefox, Safari) en computadores, tablets o celulares sin instalar nada."
-    },
-    {
-        question: "¿Mis datos están seguros?",
-        answer: "Absolutamente. Utilizamos encriptación de nivel bancario (SSL) y realizamos copias de seguridad automáticas diarias. Tus datos están alojados en servidores seguros de Google Cloud."
-    },
-    {
-        question: "¿Ofrecen capacitación para los docentes?",
-        answer: "Sí. Todos nuestros planes incluyen acceso a nuestra academia de video-tutoriales. Los planes Pro y Enterprise incluyen sesiones de capacitación en vivo para tu equipo."
-    },
-    {
-        question: "¿Puedo migrar los datos de mi sistema anterior?",
-        answer: "Por supuesto. Ofrecemos herramientas de importación masiva desde Excel para estudiantes y docentes. Para el plan Enterprise, nuestro equipo técnico se encarga de toda la migración por ti."
-    },
-    {
-        question: "¿Hay contrato de permanencia?",
-        answer: "No. Creemos en la libertad. Puedes cancelar tu suscripción en cualquier momento sin penalizaciones ni letras pequeñas."
-    }
+const FAQS = [
+  {
+    question: '¿Cuál es la diferencia exacta entre el Plan Básico, Medio y Pro?',
+    answer:
+      'El Plan Básico cubre matrícula, grados, asignaturas, planillas de notas, SIEE Decreto 1290 y boletines PDF estándar para colegios hasta de 250 estudiantes en 1 sede. El Plan Medio desbloquea estudiantes ilimitados, multisede y todas las herramientas web (SIMAT .txt, PIAR Decreto 1421, Observador Ley 1620, remisiones, certificados QR, Portal Familias, IA de logros y canal ARCO) sin App Móvil. El Plan Pro incluye absolutamente todo lo del Plan Medio más la App Móvil nativa Android y la pasarela de pagos en línea (PSE, tarjeta, Nequi) para pagar mensualidades y certificados desde el celular.',
+  },
+  {
+    question: '¿Cómo funcionan los pagos de mensualidades y certificados desde la app?',
+    answer:
+      'En el Plan Pro, los padres o acudientes visualizan sus conceptos pendientes (pensión mensual o derechos de certificados) dentro de la App Android de Academis y pagan al instante mediante PSE, tarjeta débito/crédito o billeteras digitales, generando comprobante inmediato y conciliación automática para secretaría.',
+  },
+  {
+    question: '¿Cumple Academis con la Ley 1581 de Habeas Data y protección de menores?',
+    answer:
+      'Sí. Incorpora consentimiento de tratamiento de datos del menor al matricular, doble validación en Portal Familias (documento + fecha de nacimiento obligatoria), reserva legal para situaciones Tipo III de convivencia y diagnósticos PIAR, bitácora de auditoría inmutable y canal radicado para solicitudes ARCO.',
+  },
+  {
+    question: '¿Los boletines y certificados tienen verificación contra falsificación?',
+    answer:
+      'Sí (en los planes Medio y Pro). Cada boletín o certificado oficial incluye un código único y código QR que valida su autenticidad contra el registro oficial de la institución bajo la Ley 527 de 1999.',
+  },
+  {
+    question: '¿Debemos instalar servidores o comprar equipos especiales?',
+    answer:
+      'No. Directivos, docentes y orientadores ingresan desde cualquier navegador moderno, y las familias acceden desde el Portal Web o descargando la App Android en el Plan Pro.',
+  },
 ];
 
-const AccordionItem = ({ question, answer, isOpen, onClick }) => {
-    return (
-        <div className="border-b border-slate-200 last:border-0">
-            <button
-                className="w-full py-6 flex items-center justify-between text-left focus:outline-none"
-                onClick={onClick}
-            >
-                <span className={`text-lg font-medium transition-colors ${isOpen ? 'text-violet-600' : 'text-slate-900'}`}>
-                    {question}
-                </span>
-                <span className={`flex-shrink-0 ml-4 p-2 rounded-full transition-colors ${isOpen ? 'bg-violet-100 text-violet-600' : 'bg-slate-100 text-slate-500'}`}>
-                    {isOpen ? <Minus size={20} /> : <Plus size={20} />}
-                </span>
-            </button>
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                    >
-                        <p className="pb-6 text-slate-600 leading-relaxed">
-                            {answer}
-                        </p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </div>
-    );
-};
-
 export default function FAQ() {
-    const [openIndex, setOpenIndex] = useState(0);
+  return (
+    <section id="faq" className="bg-[#F6F7FB] py-20">
+      <div className="container-custom max-w-4xl">
+        <div className="mb-10 max-w-2xl">
+          <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
+            Preguntas frecuentes
+          </h2>
+          <p className="mt-3 text-base leading-7 text-[#524F70]">
+            Respuestas claras sobre normativa MEN, seguridad de datos, planes y puesta en marcha.
+          </p>
+        </div>
 
-    return (
-        <section id="faq" className="py-20 bg-slate-50">
-            <div className="container-custom max-w-3xl">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl lg:text-4xl font-heading font-bold text-slate-900 mb-4">Preguntas Frecuentes</h2>
-                    <p className="text-lg text-slate-600">Resolvemos tus dudas principales para que tomes la mejor decisión.</p>
-                </div>
+        <section
+          aria-labelledby="faq-list-label"
+          className="faq-accordion divide-y divide-[#DFE3F0] rounded-2xl border border-[#DFE3F0] bg-white px-6"
+        >
+          <span id="faq-list-label" className="sr-only">
+            Lista de preguntas frecuentes sobre Academis
+          </span>
 
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
-                    {faqs.map((faq, idx) => (
-                        <AccordionItem
-                            key={idx}
-                            question={faq.question}
-                            answer={faq.answer}
-                            isOpen={idx === openIndex}
-                            onClick={() => setOpenIndex(idx === openIndex ? -1 : idx)}
-                        />
-                    ))}
-                </div>
-            </div>
+          {FAQS.map((item, idx) => (
+            <details key={item.question} open={idx === 0} className="group py-5">
+              <summary className="flex items-center gap-3 font-heading text-base font-bold text-[#16142A] transition-colors hover:text-[#2D1B69]">
+                <ChevronRight
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-[#C2410C] transition-transform duration-200 group-open:rotate-90"
+                />
+                <span>{item.question}</span>
+              </summary>
+              <div className="pl-7 pt-3 text-sm leading-6 text-[#524F70]">
+                {item.answer}
+              </div>
+            </details>
+          ))}
         </section>
-    );
+      </div>
+    </section>
+  );
 }

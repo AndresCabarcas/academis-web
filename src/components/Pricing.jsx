@@ -1,92 +1,269 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Check, CreditCard, Minus, Smartphone } from 'lucide-react';
 
-const plans = [
-    {
-        name: "Básico",
-        price: "Gratis",
-        period: "Para siempre",
-        desc: "Ideal para colegios pequeños o en crecimiento que están empezando.",
-        features: ["Hasta 100 estudiantes", "Gestión de notas básica", "Boletines PDF simples", "Soporte por correo"],
-        cta: "Empezar Gratis",
-        popular: false
-    },
-    {
-        name: "Pro",
-        price: "$150.000",
-        period: "/ mes",
-        desc: "Todo lo necesario para una gestión académica profesional y eficiente.",
-        features: ["Estudiantes ilimitados", "Portal para Padres y Alumnos", "Boletines personalizados", "Estadísticas avanzadas", "Soporte prioritario 24/7"],
-        cta: "Prueba de 14 días",
-        popular: true,
-        highlight: "Más Popular"
-    },
-    {
-        name: "Enterprise",
-        price: "A medida",
-        period: "",
-        desc: "Soluciones personalizadas para grandes instituciones o redes de colegios.",
-        features: ["Múltiples sedes", "API personalizada", "Gestores de cuenta dedicados", "Capacitación presencial", "Migración de datos incluida"],
-        cta: "Contactar Ventas",
-        popular: false
-    }
+const PLANS = [
+  {
+    id: 'basico',
+    name: 'Básico',
+    badge: 'Esencial Académico',
+    monthlyPrice: '$89.000',
+    annualPrice: '$75.000',
+    capacity: 'Hasta 250 estudiantes · 1 sede',
+    desc: 'Para colegios pequeños o sedes rurales que necesitan digitalizar matrícula, planillas y boletines Decreto 1290.',
+    features: [
+      'Matrícula base de estudiantes y gestión de grados y áreas',
+      'Carga de asignaturas y planillas de notas por periodo',
+      'Preescolar cualitativo y escala SIEE (Decreto 1290)',
+      'Bloqueo de periodos académicos y consolidado de notas',
+      'Generación de boletines PDF estándar',
+      'Soporte técnico por correo electrónico',
+    ],
+    excluded: 'No incluye SIMAT, PIAR, Ley 1620, Portal Familias, App Móvil ni pagos PSE.',
+    cta: 'Elegir Plan Básico',
+    featured: false,
+  },
+  {
+    id: 'medio',
+    name: 'Medio',
+    badge: 'Completo Web',
+    monthlyPrice: '$189.000',
+    annualPrice: '$159.000',
+    capacity: 'Estudiantes ilimitados · Multisede',
+    desc: 'Todas las funcionalidades web de Academis —académico, orientación, legal y portal familias— sin incluir la App Móvil.',
+    features: [
+      'Todo lo del Plan Básico sin límite de estudiantes ni sedes',
+      'Generador oficial de archivo plano SIMAT (.txt) e importación Excel',
+      'PIAR completo (Decreto 1421), Observador Ley 1620 y Remisiones',
+      'Control de asistencia diaria, nivelaciones y planillas en lote',
+      'Certificados PDF oficiales y Verificación QR real (Ley 527)',
+      'Portal Web para Familias, Asistentes IA seguros, Auditoría y canal ARCO (Ley 1581)',
+    ],
+    excluded: 'No incluye App Móvil Android ni pasarela de pagos en línea.',
+    cta: 'Elegir Plan Medio',
+    featured: false,
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    badge: 'Todo Incluido · App + PSE',
+    monthlyPrice: '$299.000',
+    annualPrice: '$249.000',
+    capacity: 'Estudiantes ilimitados · Multisede · Web + App',
+    desc: 'Ecosistema completo con App Móvil Android para familias y pasarela de pagos online integrada para mensualidades y certificados.',
+    features: [
+      'Absolutamente todas las funcionalidades del Plan Medio',
+      'App Móvil nativa Android para Familias y Estudiantes',
+      'Solicitud y descarga digital de certificados PDF desde la App',
+      'Pasarela de pagos online en la App: PSE, tarjeta débito/crédito, Nequi y Daviplata',
+      'Pago de mensualidades, pensiones y certificados sin filas con recibo digital',
+      'Conciliación automática en secretaría y capacitación prioritaria en vivo',
+    ],
+    excluded: null,
+    cta: 'Elegir Plan Pro',
+    featured: true,
+  },
 ];
 
-export default function Pricing() {
-    return (
-        <section id="pricing" className="py-20 bg-white">
-            <div className="container-custom">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <h2 className="text-3xl lg:text-4xl font-heading font-bold text-slate-900 mb-4">Planes flexibles para cada etapa</h2>
-                    <p className="text-lg text-slate-600">Elige el plan que mejor se adapte a las necesidades de tu institución educativa.</p>
-                </div>
+const COMPARISON_ROWS = [
+  { feature: 'Matrícula, grados, áreas y carga docente', basico: true, medio: true, pro: true },
+  { feature: 'Planillas de notas, logros y SIEE (Decreto 1290)', basico: true, medio: true, pro: true },
+  { feature: 'Boletines PDF con cálculo automático', basico: true, medio: true, pro: true },
+  { feature: 'Estudiantes ilimitados y multisede', basico: false, medio: true, pro: true },
+  { feature: 'Archivo plano SIMAT (.txt) e importación Excel', basico: false, medio: true, pro: true },
+  { feature: 'PIAR (Decreto 1421), Ley 1620 y Remisiones', basico: false, medio: true, pro: true },
+  { feature: 'Certificados PDF y Verificación QR (Ley 527)', basico: false, medio: true, pro: true },
+  { feature: 'Portal Web Familias, Asistentes IA y canal ARCO', basico: false, medio: true, pro: true },
+  { feature: 'App Móvil Android para Familias y Certificados Móviles', basico: false, medio: false, pro: true },
+  { feature: 'Pasarela de Pagos Online (PSE, Tarjeta, Nequi) en la App', basico: false, medio: false, pro: true },
+];
 
-                <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    {plans.map((plan, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: idx * 0.1 }}
-                            className={`relative rounded-2xl p-8 flex flex-col ${plan.popular ? 'border-2 border-violet-600 shadow-2xl scale-105 z-10' : 'border border-slate-200 bg-slate-50'}`}
-                        >
-                            {plan.popular && (
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-violet-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-lg">
-                                    {plan.highlight}
-                                </div>
-                            )}
+function AvailabilityCell({ included, label }) {
+  return included ? (
+    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#ECFDF5] text-[#047857]" aria-label={`${label}: incluido`}>
+      <Check size={15} strokeWidth={2.5} aria-hidden="true" />
+    </span>
+  ) : (
+    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF0F8] text-[#767396]" aria-label={`${label}: no incluido`}>
+      <Minus size={14} aria-hidden="true" />
+    </span>
+  );
+}
 
-                            <div className="mb-8">
-                                <h3 className="text-xl font-bold text-slate-900 mb-2">{plan.name}</h3>
-                                <p className="text-slate-500 text-sm h-10">{plan.desc}</p>
-                            </div>
+export default function Pricing({ onSelectPlan }) {
+  const [annualBilling, setAnnualBilling] = useState(true);
 
-                            <div className="mb-8">
-                                <span className="text-4xl font-bold text-slate-900">{plan.price}</span>
-                                <span className="text-slate-500 ml-2">{plan.period}</span>
-                            </div>
+  const handleChoosePlan = (planName) => {
+    if (onSelectPlan) {
+      onSelectPlan(planName);
+    }
+    const target = document.getElementById('contacto');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
-                            <ul className="space-y-4 mb-8 flex-1">
-                                {plan.features.map((feature, i) => (
-                                    <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
-                                        <Check className="w-5 h-5 text-violet-600 flex-shrink-0" />
-                                        <span>{feature}</span>
-                                    </li>
-                                ))}
-                            </ul>
+  return (
+    <section id="precios" className="border-t border-[#DFE3F0] bg-white py-20 sm:py-24">
+      <div className="container-custom">
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
+              Precios justos y transparentes para colegios en Colombia
+            </h2>
+            <p className="mt-3 text-base leading-7 text-[#524F70]">
+              Valores institucionales mensuales en pesos colombianos (COP), sin costos ocultos por estudiante ni cláusulas de permanencia.
+            </p>
+          </div>
 
-                            <button className={`w-full py-3 rounded-xl font-bold transition-all ${plan.popular
-                                    ? 'bg-violet-600 text-white hover:bg-violet-700 shadow-lg hover:shadow-violet-600/30'
-                                    : 'bg-white border-2 border-slate-200 text-slate-700 hover:border-violet-600 hover:text-violet-600'
-                                }`}>
-                                {plan.cta}
-                            </button>
-                        </motion.div>
+          <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-[#DFE3F0] bg-[#EEF0F8] p-1" role="group" aria-label="Periodicidad de pago">
+            <button
+              type="button"
+              onClick={() => setAnnualBilling(false)}
+              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                !annualBilling ? 'bg-[#2D1B69] text-white' : 'text-[#524F70] hover:text-[#16142A]'
+              }`}
+            >
+              Pago Mensual
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnualBilling(true)}
+              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                annualBilling ? 'bg-[#2D1B69] text-white' : 'text-[#524F70] hover:text-[#16142A]'
+              }`}
+            >
+              Plan Anual (-15%)
+            </button>
+          </div>
+        </div>
+
+        {/* 3 Plan Cards */}
+        <div className="grid items-stretch gap-6 lg:grid-cols-3">
+          {PLANS.map((plan) => {
+            const currentPrice = annualBilling ? plan.annualPrice : plan.monthlyPrice;
+            return (
+              <article
+                key={plan.id}
+                className={`flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
+                  plan.featured
+                    ? 'border-2 border-[#2D1B69] bg-[#1D1147] text-white'
+                    : 'border border-[#DFE3F0] bg-[#F6F7FB] text-[#16142A]'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-2xl font-extrabold">{plan.name}</h3>
+                    <span
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                        plan.featured
+                          ? 'bg-[#C2410C] text-white'
+                          : 'border border-[#DFE3F0] bg-white text-[#2D1B69]'
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
+
+                  <p className={`mt-2 text-xs font-semibold ${plan.featured ? 'text-[#7DD3FC]' : 'text-[#0284C7]'}`}>
+                    {plan.capacity}
+                  </p>
+
+                  <div className="mt-5 flex items-baseline gap-2">
+                    <span className="font-heading text-4xl font-extrabold tabular-nums">
+                      {currentPrice}
+                    </span>
+                    <span className={`text-xs font-medium ${plan.featured ? 'text-[#C8BFF6]' : 'text-[#524F70]'}`}>
+                      COP / mes {annualBilling ? '(facturado anual)' : ''}
+                    </span>
+                  </div>
+
+                  <p className={`mt-3 text-sm leading-6 ${plan.featured ? 'text-[#E0DCFA]' : 'text-[#524F70]'}`}>
+                    {plan.desc}
+                  </p>
+
+                  <ul className={`mt-6 space-y-3 border-t pt-6 ${plan.featured ? 'border-white/15' : 'border-[#DFE3F0]'}`}>
+                    {plan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-sm">
+                        <Check
+                          size={16}
+                          className={`mt-0.5 shrink-0 ${plan.featured ? 'text-[#34D399]' : 'text-[#047857]'}`}
+                          aria-hidden="true"
+                        />
+                        <span>{feat}</span>
+                      </li>
                     ))}
+                  </ul>
                 </div>
-            </div>
-        </section>
-    );
+
+                <div className="mt-8">
+                  {plan.excluded && (
+                    <p className="mb-4 rounded-xl border border-[#DFE3F0] bg-white px-3.5 py-2.5 text-xs text-[#524F70]">
+                      {plan.excluded}
+                    </p>
+                  )}
+
+                  {plan.featured && (
+                    <div className="mb-4 flex items-center gap-2 rounded-xl border border-white/15 bg-[#2D1B69] px-3.5 py-2.5 text-xs text-[#E0DCFA]">
+                      <Smartphone size={15} className="shrink-0 text-[#7DD3FC]" aria-hidden="true" />
+                      <CreditCard size={15} className="shrink-0 text-[#FB923C]" aria-hidden="true" />
+                      <span>Incluye App Android + pagos PSE, tarjeta, Nequi y Daviplata.</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleChoosePlan(plan.name)}
+                    className={`w-full ${plan.featured ? 'btn-primary' : 'btn-royal'}`}
+                  >
+                    {plan.cta}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Comparison Table */}
+        <div className="mt-14 overflow-hidden rounded-2xl border border-[#DFE3F0] bg-white">
+          <div className="border-b border-[#DFE3F0] bg-[#F6F7FB] px-6 py-4">
+            <h3 className="font-heading text-lg font-bold text-[#16142A]">
+              Comparativa detallada por funcionalidad
+            </h3>
+          </div>
+          <div role="region" aria-label="Comparativa de planes Academis" tabIndex={0} className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <caption className="sr-only">Comparación de módulos incluidos en Plan Básico, Plan Medio y Plan Pro</caption>
+              <thead>
+                <tr className="bg-[#2D1B69] text-white">
+                  <th scope="col" className="px-6 py-3.5 text-xs font-semibold uppercase tracking-wider">Módulo / Capacidad</th>
+                  <th scope="col" className="px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-wider">Básico</th>
+                  <th scope="col" className="px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-wider">Medio</th>
+                  <th scope="col" className="px-4 py-3.5 text-center text-xs font-semibold uppercase tracking-wider">Pro</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EEF0F8]">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr key={row.feature} className="hover:bg-[#F6F7FB]/70">
+                    <th scope="row" className="px-6 py-3.5 font-medium text-[#16142A]">
+                      {row.feature}
+                    </th>
+                    <td className="px-4 py-3.5 text-center">
+                      <AvailabilityCell included={row.basico} label={`${row.feature} en Básico`} />
+                    </td>
+                    <td className="px-4 py-3.5 text-center">
+                      <AvailabilityCell included={row.medio} label={`${row.feature} en Medio`} />
+                    </td>
+                    <td className="px-4 py-3.5 text-center">
+                      <AvailabilityCell included={row.pro} label={`${row.feature} en Pro`} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
