@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
+import { Reveal } from './MotionPrimitives';
 
 const FAQS = [
   {
@@ -32,7 +33,7 @@ const FAQS = [
 export default function FAQ() {
   return (
     <section id="faq" className="bg-[#F6F7FB] py-20">
-      <div className="container-custom max-w-4xl">
+      <Reveal className="container-custom max-w-4xl">
         <div className="mb-10 max-w-2xl">
           <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
             Preguntas frecuentes
@@ -66,7 +67,7 @@ export default function FAQ() {
             </details>
           ))}
         </section>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -33,8 +33,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Public Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        heading: ['"Bricolage Grotesque"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Public Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },

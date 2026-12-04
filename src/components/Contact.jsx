@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Send } from 'lucide-react';
+import { Reveal } from './MotionPrimitives';
 
 export default function Contact({ selectedPlan = 'Pro' }) {
   const [formState, setFormState] = useState({
@@ -36,7 +37,7 @@ export default function Contact({ selectedPlan = 'Pro' }) {
     <section id="contacto" className="border-t border-[#DFE3F0] bg-white py-20 sm:py-24">
       <div className="container-custom">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
               Agenda una demostración para tu institución
             </h2>
@@ -46,7 +47,7 @@ export default function Contact({ selectedPlan = 'Pro' }) {
 
             <ol className="mt-8 space-y-5 border-t border-[#EEF0F8] pt-6">
               <li className="flex items-start gap-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFEBF9] font-mono text-xs font-bold text-[#2D1B69]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFEBF9] text-xs font-bold tabular-nums text-[#2D1B69]">
                   01
                 </span>
                 <div>
@@ -59,7 +60,7 @@ export default function Contact({ selectedPlan = 'Pro' }) {
                 </div>
               </li>
               <li className="flex items-start gap-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E0F2FE] font-mono text-xs font-bold text-[#0284C7]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E0F2FE] text-xs font-bold tabular-nums text-[#0284C7]">
                   02
                 </span>
                 <div>
@@ -72,7 +73,7 @@ export default function Contact({ selectedPlan = 'Pro' }) {
                 </div>
               </li>
               <li className="flex items-start gap-3.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] font-mono text-xs font-bold text-[#C2410C]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF3EB] text-xs font-bold tabular-nums text-[#C2410C]">
                   03
                 </span>
                 <div>
@@ -85,9 +86,9 @@ export default function Contact({ selectedPlan = 'Pro' }) {
                 </div>
               </li>
             </ol>
-          </div>
+          </Reveal>
 
-          <div className="rounded-2xl border border-[#DFE3F0] bg-[#F6F7FB] p-6 sm:p-8 lg:col-span-7">
+          <Reveal delay={0.08} className="rounded-2xl border border-[#DFE3F0] bg-[#F6F7FB] p-6 sm:p-8 lg:col-span-7">
             {submitted ? (
               <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-6 text-[#065F46]">
                 <p className="flex items-center gap-2 font-heading text-lg font-bold">
@@ -240,7 +241,7 @@ export default function Contact({ selectedPlan = 'Pro' }) {
                 </p>
               </form>
             )}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

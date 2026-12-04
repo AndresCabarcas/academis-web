@@ -269,7 +269,7 @@ function ManualSection({ id, title, icon: Icon, children }) {
 function StepCard({ number, title, description }) {
   return (
     <div className="flex items-start gap-3.5 rounded-xl border border-[#EEF0F8] bg-[#F6F7FB] p-4">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2D1B69] font-mono text-xs font-bold text-white">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#2D1B69] text-xs font-bold tabular-nums text-white">
         {number}
       </span>
       <div>

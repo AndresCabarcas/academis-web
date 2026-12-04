@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, Check, CreditCard, Minus, Smartphone } from 'lucide-react';
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 
 const PLANS = [
   {
@@ -105,7 +107,7 @@ export default function Pricing({ onSelectPlan }) {
   return (
     <section id="precios" className="border-t border-[#DFE3F0] bg-white py-20 sm:py-24">
       <div className="container-custom">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="font-heading text-3xl font-extrabold tracking-[-0.02em] text-[#16142A] sm:text-4xl">
               Precios justos y transparentes para colegios en Colombia
@@ -119,37 +121,51 @@ export default function Pricing({ onSelectPlan }) {
             <button
               type="button"
               onClick={() => setAnnualBilling(false)}
-              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
-                !annualBilling ? 'bg-[#2D1B69] text-white' : 'text-[#524F70] hover:text-[#16142A]'
+              className={`relative rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                !annualBilling ? 'text-white' : 'text-[#524F70] hover:text-[#16142A]'
               }`}
             >
-              Pago Mensual
+              {!annualBilling && (
+                <motion.span
+                  layoutId="billing-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2D1B69]"
+                />
+              )}
+              <span className="relative z-10">Pago Mensual</span>
             </button>
             <button
               type="button"
               onClick={() => setAnnualBilling(true)}
-              className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
-                annualBilling ? 'bg-[#2D1B69] text-white' : 'text-[#524F70] hover:text-[#16142A]'
+              className={`relative rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                annualBilling ? 'text-white' : 'text-[#524F70] hover:text-[#16142A]'
               }`}
             >
-              Plan Anual (-15%)
+              {annualBilling && (
+                <motion.span
+                  layoutId="billing-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[#2D1B69]"
+                />
+              )}
+              <span className="relative z-10">Plan Anual (-15%)</span>
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* 3 Plan Cards */}
-        <div className="grid items-stretch gap-6 lg:grid-cols-3">
+        <StaggerGrid className="grid items-stretch gap-6 lg:grid-cols-3">
           {PLANS.map((plan) => {
             const currentPrice = annualBilling ? plan.annualPrice : plan.monthlyPrice;
             return (
-              <article
-                key={plan.id}
-                className={`flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
-                  plan.featured
-                    ? 'border-2 border-[#2D1B69] bg-[#1D1147] text-white'
-                    : 'border border-[#DFE3F0] bg-[#F6F7FB] text-[#16142A]'
-                }`}
-              >
+              <StaggerItem key={plan.id} className="flex">
+                <article
+                  className={`flex w-full flex-col justify-between rounded-2xl p-6 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-1 sm:p-8 ${
+                    plan.featured
+                      ? 'border-2 border-[#2D1B69] bg-[#1D1147] text-white hover:shadow-[0_20px_40px_-20px_rgba(45,27,105,0.55)]'
+                      : 'border border-[#DFE3F0] bg-[#F6F7FB] text-[#16142A] hover:shadow-[0_16px_32px_-20px_rgba(22,20,42,0.16)]'
+                  }`}
+                >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-heading text-2xl font-extrabold">{plan.name}</h3>
@@ -219,10 +235,11 @@ export default function Pricing({ onSelectPlan }) {
                     <ArrowRight size={15} aria-hidden="true" />
                   </button>
                 </div>
-              </article>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
 
         {/* Comparison Table */}
         <div className="mt-14 overflow-hidden rounded-2xl border border-[#DFE3F0] bg-white">

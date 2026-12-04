@@ -55,7 +55,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#EEF0F8] pt-6 text-xs text-[#524F70] sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Academis. Plataforma de Gestión Escolar en Colombia.</p>
-          <p className="font-mono text-[11px] text-[#767396]">Web + App Android + Pasarela PSE</p>
+          <p className="text-[11px] font-medium text-[#767396]">Web + App Android + Pasarela PSE</p>
         </div>
       </div>
     </footer>
