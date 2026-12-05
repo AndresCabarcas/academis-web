@@ -7,28 +7,28 @@ const HERO_SCREENS = [
   {
     id: 'directivo',
     label: 'Panel Rectoría',
-    url: 'academis.edu.co/directivo',
+    url: 'app.academis.com.co/directivo',
     image: '/img/academis-directivo-dashboard.png',
     caption: 'Control institucional en tiempo real: matrícula activa, docentes vinculados y rendimiento por grado.',
   },
   {
     id: 'notas',
     label: 'Planilla Docente',
-    url: 'academis.edu.co/docente/notas',
+    url: 'app.academis.com.co/docente/notas',
     image: '/img/academis-docente-notas.png',
     caption: 'Planilla interactiva con cálculo SIEE automático y datos estudiantiles censurados para demostración.',
   },
   {
     id: 'logros',
     label: 'Logros IA',
-    url: 'academis.edu.co/docente/logros',
+    url: 'app.academis.com.co/docente/logros',
     image: '/img/academis-docente-logros.png',
     caption: 'Gestión de logros generales e inclusión (PIAR) asistida por IA segura desde el servidor.',
   },
   {
     id: 'portal',
     label: 'Portal Familias',
-    url: 'academis.edu.co/portal-familias',
+    url: 'app.academis.com.co/portal-familias',
     image: '/img/academis-portal-familias.png',
     caption: 'Consulta segura con doble validación (documento + fecha de nacimiento) bajo Ley 1581.',
   },
@@ -238,9 +238,9 @@ export default function Hero() {
       >
         <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 bg-[#1D1147] px-5 py-3 text-white">
-            <h1 id="demo-video-title" className="font-heading text-sm font-bold">
+            <h2 id="demo-video-title" className="font-heading text-sm font-bold">
               Recorrido en video por Academis
-            </h1>
+            </h2>
             <button
               type="button"
               autoFocus

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "academis-mcp-server",
+    "title": "Academis MCP Server",
+    "version": "1.0.0",
+    "description": "Servidor de información pública para agentes sobre la plataforma escolar Academis: módulos académicos, cumplimiento normativo colombiano, planes en COP y canales de contacto."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://academis.com.co/mcp"
+  },
+  "capabilities": {
+    "resources": {
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "documentationUrl": "https://academis.com.co/llms.txt",
+  "contact": {
+    "email": "contacto@academis.com.co",
+    "telephone": "+57-321-6297467"
+  }
+}

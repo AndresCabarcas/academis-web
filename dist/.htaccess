@@ -1,0 +1,38 @@
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Permitir .well-known (MCP Server Card SEP-1649) y bloquear otros ocultos
+  RewriteRule "(^|/)\.(?!well-known/)" - [F,L]
+
+  # Negociación de contenido Markdown para agentes (Accept: text/markdown)
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(acerca|manual|privacidad|terminos)/?$ $1.md [L]
+
+  # Servir archivos o directorios prerenderizados existentes directamente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Fallback SPA
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  <FilesMatch "^(index\.html|index\.md)$">
+    Header always set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"describedby\"; type=\"application/json\""
+    Header always merge Vary "Accept"
+  </FilesMatch>
+</IfModule>

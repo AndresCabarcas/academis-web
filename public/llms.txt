@@ -1,0 +1,31 @@
+# Academis
+
+> Plataforma web y móvil de gestión escolar, calificaciones SIEE (Decreto 1290), reportes SIMAT, convivencia Ley 1620, inclusión PIAR (Decreto 1421), certificados QR (Ley 527) y recaudo escolar PSE para instituciones educativas en Colombia.
+
+## Información general
+
+- Sitio web oficial: https://academis.com.co
+- Correo institucional: mailto:contacto@academis.com.co
+- Teléfono y WhatsApp: +57 321 629 7467 (https://wa.me/573216297467)
+- País y normativa: Colombia (MEN Decreto 1290, SIMAT, Ley 1620, Decreto 1421, Ley 1581 Habeas Data, Ley 527)
+
+## Páginas principales
+
+- [Inicio (Markdown)](https://academis.com.co/index.md): Resumen comercial completo, funcionalidades por rol, planes en COP y preguntas frecuentes.
+- [Inicio (HTML)](https://academis.com.co/): Página principal de Academis.
+- [Acerca de Academis](https://academis.com.co/acerca): Misión institucional, enfoque normativo y canales de contacto directo.
+- [Manual de Usuario Institucional](https://academis.com.co/manual): Guía paso a paso por módulo para rectoría, docentes, orientación y familias.
+- [Política de Privacidad (Ley 1581)](https://academis.com.co/privacidad): Tratamiento de datos personales, protección de menores y derechos ARCO.
+- [Términos y Condiciones](https://academis.com.co/terminos): Alcance contractual de los planes Básico, Medio y Pro y pasarela PSE.
+
+## Planes y precios (COP)
+
+- **Plan Básico ($89.000 COP/mes · $75.000 COP/mes anual)**: Hasta 250 estudiantes, 1 sede. Matrícula base, grados y áreas, planillas de notas, preescolar cualitativo, SIEE Decreto 1290, bloqueo de periodos y boletines PDF estándar.
+- **Plan Medio ($189.000 COP/mes · $159.000 COP/mes anual)**: Estudiantes ilimitados y multisede. Todas las funciones web (SIMAT `.txt`, importación Excel, PIAR Decreto 1421, Observador Ley 1620, remisiones, asistencia, nivelaciones, certificados PDF + QR Ley 527, Portal Web para Familias, Asistentes IA seguros, auditoría y canal ARCO), sin App Móvil.
+- **Plan Pro ($299.000 COP/mes · $249.000 COP/mes anual)**: Todo lo del Plan Medio más App Móvil nativa Android para familias, solicitud de certificados desde la app y pasarela de pagos en línea integrada (PSE, tarjeta débito/crédito, Nequi y Daviplata) para mensualidades y certificados.
+
+## Recursos técnicos para agentes
+
+- [robots.txt](https://academis.com.co/robots.txt): Políticas de rastreo y `Content-Signal: search=yes, ai-train=no`.
+- [sitemap.xml](https://academis.com.co/sitemap.xml): Mapa XML de URLs indexables.
+- [MCP Server Card](https://academis.com.co/.well-known/mcp/server-card.json): Descriptor SEP-1649 del servidor MCP de información de Academis.

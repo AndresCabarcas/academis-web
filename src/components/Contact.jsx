@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { Reveal } from './MotionPrimitives';
 
 export default function Contact({ selectedPlan = 'Pro' }) {
@@ -45,7 +45,43 @@ export default function Contact({ selectedPlan = 'Pro' }) {
               Revisamos contigo el tamaño de tu matrícula, tu SIEE y definimos si tu colegio inicia con el plan <strong>Básico</strong>, <strong>Medio</strong> o <strong>Pro</strong>.
             </p>
 
-            <ol className="mt-8 space-y-5 border-t border-[#EEF0F8] pt-6">
+            <div className="mt-6 grid gap-2.5">
+              <a
+                href="mailto:contacto@academis.com.co"
+                className="flex items-center gap-3 rounded-xl border border-[#DFE3F0] bg-[#F6F7FB] p-3.5 transition-colors hover:border-[#2D1B69]"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E0F2FE] text-[#0284C7]">
+                  <Mail size={16} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold text-[#524F70]">Correo directo</p>
+                  <p className="truncate text-xs font-bold text-[#16142A]">contacto@academis.com.co</p>
+                </div>
+              </a>
+              <a
+                href="https://wa.me/573216297467"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-3.5 transition-colors hover:border-[#047857]"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#047857] text-white">
+                  <MessageCircle size={16} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold text-[#065F46]">WhatsApp directo</p>
+                  <p className="text-xs font-bold tabular-nums text-[#065F46]">+57 321 629 7467</p>
+                </div>
+              </a>
+            </div>
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-[#524F70]">
+              <Phone size={13} className="text-[#2D1B69]" aria-hidden="true" />
+              <span>Línea telefónica / WhatsApp comercial:</span>
+              <a href="tel:+573216297467" className="font-semibold text-[#2D1B69] hover:underline">
+                321 629 7467
+              </a>
+            </p>
+
+            <ol className="mt-6 space-y-5 border-t border-[#EEF0F8] pt-6">
               <li className="flex items-start gap-3.5">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFEBF9] text-xs font-bold tabular-nums text-[#2D1B69]">
                   01

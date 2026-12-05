@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: '/#funcionalidades', label: 'Módulos' },
   { href: '/#app-pagos', label: 'App y Pagos PSE' },
   { href: '/#precios', label: 'Planes' },
+  { to: '/acerca', label: 'Acerca' },
   { to: '/manual', label: 'Manual' },
 ];
 

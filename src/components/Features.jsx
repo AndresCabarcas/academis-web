@@ -306,9 +306,9 @@ export default function Features() {
           <div className="overflow-hidden rounded-2xl border border-[#DFE3F0] bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#DFE3F0] bg-[#1D1147] px-5 py-3.5 text-white">
               <div>
-                <h1 id="capture-zoom-title" className="font-heading text-sm font-bold sm:text-base">
+                <h2 id="capture-zoom-title" className="font-heading text-sm font-bold sm:text-base">
                   {zoomedCapture.title}
-                </h1>
+                </h2>
                 <p className="text-xs text-[#C8BFF6]">{zoomedCapture.subtitle}</p>
               </div>
               <button
